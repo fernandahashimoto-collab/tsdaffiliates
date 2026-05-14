@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Spa Dr. — Affiliate Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-dark: #2d5a3d;
+    --green-mid: #4a7c5f;
+    --green-light: #7aab8a;
+    --green-pale: #c8ddd0;
+    --green-bg: #eef4f0;
+    --cream: #f5f2ed;
+    --warm-white: #faf9f7;
+    --beige: #e8e0d4;
+    --gold: #c4a96b;
+    --text-dark: #1e2820;
+    --text-mid: #3d4a40;
+    --text-light: #6b7a6e;
+    --border: #d4e0d8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--warm-white);
+    color: var(--text-dark);
+    line-height: 1.6;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(250,249,247,0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 48px;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .nav-logo svg { width: 28px; height: 36px; }
+
+  .nav-logo-text {
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    font-weight: 500;
+    color: var(--text-dark);
+    text-transform: uppercase;
+  }
+
+  .nav-logo-text span {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-mid);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--green-dark); }
+
+  /* ── HERO ── */
+  .hero {
+    margin-top: 72px;
+    min-height: 88vh;
+    background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-mid) 60%, var(--green-light) 100%);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Ccircle cx='30' cy='30' r='20'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .hero-content {
+    padding: 80px 64px 80px 80px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: white;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 8px 16px;
+    border-radius: 100px;
+    margin-bottom: 32px;
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--green-pale);
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px, 2.8vw, 38px);
+    font-weight: 700;
+    color: white;
+    line-height: 1.25;
+    margin-bottom: 24px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--green-pale);
+  }
+
+  .hero-sub {
+    font-size: 16px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.85);
+    line-height: 1.7;
+    max-width: 440px;
+    margin-bottom: 40px;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .hero-visual {
+    position: relative;
+    z-index: 2;
+    padding: 60px 60px 60px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: flex-end;
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    width: 100%;
+    max-width: 380px;
+  }
+
+  .stat-card {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    padding: 24px 20px;
+    text-align: center;
+  }
+
+  .stat-card .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: white;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .stat-card .stat-label {
+    font-size: 11px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.4;
+  }
+
+  .hero-product-img {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 12px;
+    width: 100%;
+    max-width: 380px;
+    height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255,255,255,0.4);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── HERO BUTTONS ── */
+  .btn-primary {
+    background: white;
+    color: var(--green-dark);
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 14px 28px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.25s;
+  }
+
+  .btn-primary:hover {
+    background: var(--cream);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 13px 28px;
+    border: 1.5px solid rgba(255,255,255,0.55);
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.25s;
+  }
+
+  .btn-outline:hover {
+    border-color: white;
+    background: rgba(255,255,255,0.1);
+  }
+
+  /* ── SECTION SHARED ── */
+  section { padding: 96px 80px; }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--green-mid);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 3vw, 40px);
+    font-weight: 700;
+    color: var(--text-dark);
+    line-height: 1.25;
+    margin-bottom: 16px;
+  }
+
+  .section-sub {
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--text-light);
+    max-width: 560px;
+    line-height: 1.7;
+    margin-bottom: 56px;
+  }
+
+  /* ── ABOUT ── */
+  .about { background: var(--cream); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    margin-top: 56px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .about-card {
+    background: white;
+    padding: 40px 32px;
+    border-right: 1px solid var(--border);
+    transition: background 0.25s;
+  }
+
+  .about-card:last-child { border-right: none; }
+  .about-card:hover { background: var(--green-bg); }
+
+  .about-card .icon {
+    width: 44px; height: 44px;
+    background: var(--green-bg);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    font-size: 20px;
+  }
+
+  .about-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 10px;
+  }
+
+  .about-card p {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--text-light);
+    line-height: 1.6;
+  }
+
+  /* ── PRODUCTS ── */
+  .products { background: var(--warm-white); }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+
+  .product-card {
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    background: white;
+    transition: box-shadow 0.3s, transform 0.3s;
+  }
+
+  .product-card:hover {
+    box-shadow: 0 20px 60px rgba(45,90,61,0.1);
+    transform: translateY(-4px);
+  }
+
+  .product-card-header {
+    background: linear-gradient(135deg, var(--green-bg) 0%, var(--green-pale) 100%);
+    padding: 48px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 200px;
+  }
+
+  .product-img-placeholder {
+    width: 100px; height: 130px;
+    background: rgba(255,255,255,0.6);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-light);
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.8);
+    flex-shrink: 0;
+  }
+
+  .product-header-text h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--green-dark);
+    margin-bottom: 6px;
+  }
+
+  .product-header-text .tagline {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--green-mid);
+    font-style: italic;
+  }
+
+  .product-card-body {
+    padding: 36px 40px;
+  }
+
+  .product-mechanism {
+    margin-bottom: 28px;
+  }
+
+  .product-mechanism .label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--green-mid);
+    margin-bottom: 8px;
+  }
+
+  .product-mechanism p {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--text-mid);
+    line-height: 1.65;
+  }
+
+  .product-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 28px;
+  }
+
+  .product-stat {
+    background: var(--warm-white);
+    padding: 16px 12px;
+    text-align: center;
+  }
+
+  .product-stat .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--green-dark);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .product-stat .desc {
+    font-size: 10px;
+    font-weight: 400;
+    color: var(--text-light);
+    line-height: 1.4;
+  }
+
+  .btn-green {
+    display: block;
+    width: 100%;
+    background: var(--green-dark);
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+    transition: all 0.25s;
+  }
+
+  .btn-green:hover {
+    background: var(--green-mid);
+    transform: translateY(-1px);
+  }
+
+  /* ── CONTENT GUIDE ── */
+  .content-guide { background: var(--green-dark); }
+
+  .content-guide .section-label { color: var(--green-pale); }
+  .content-guide .section-title { color: white; }
+  .content-guide .section-sub { color: rgba(255,255,255,0.65); }
+
+  .formula-steps {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 56px;
+  }
+
+  .formula-step {
+    flex: 1;
+    padding: 24px 16px;
+    text-align: center;
+    border-right: 1px solid rgba(255,255,255,0.08);
+    position: relative;
+  }
+
+  .formula-step:last-child { border-right: none; }
+
+  .formula-step .step-num {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--green-pale);
+    letter-spacing: 0.1em;
+    margin-bottom: 6px;
+  }
+
+  .formula-step .step-name {
+    font-size: 11px;
+    font-weight: 500;
+    color: white;
+    line-height: 1.3;
+  }
+
+  .dos-donts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .dos-card, .donts-card {
+    border-radius: 12px;
+    padding: 36px 32px;
+  }
+
+  .dos-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+  }
+
+  .donts-card {
+    background: rgba(255,100,100,0.06);
+    border: 1px solid rgba(255,100,100,0.15);
+  }
+
+  .dos-card h3, .donts-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .dos-card h3 { color: var(--green-pale); }
+  .donts-card h3 { color: #f4a0a0; }
+
+  .dos-donts ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .dos-donts li {
+    font-size: 13px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.8);
+    padding-left: 24px;
+    position: relative;
+    line-height: 1.5;
+  }
+
+  .dos-card li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--green-pale);
+    font-weight: 600;
+  }
+
+  .donts-card li::before {
+    content: '✕';
+    position: absolute;
+    left: 0;
+    color: #f4a0a0;
+    font-weight: 600;
+  }
+
+  /* ── WINNING VIDEOS ── */
+  .winning-videos { background: var(--cream); }
+
+  .videos-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+  }
+
+  .video-card {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: white;
+    transition: all 0.25s;
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  .video-card:hover {
+    border-color: var(--green-mid);
+    box-shadow: 0 8px 24px rgba(45,90,61,0.12);
+    transform: translateY(-3px);
+  }
+
+  .video-thumb {
+    aspect-ratio: 9/16;
+    background: linear-gradient(160deg, var(--green-bg), var(--green-pale));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    position: relative;
+  }
+
+  .video-thumb .play-btn {
+    width: 40px; height: 40px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    font-size: 14px;
+    color: var(--green-dark);
+  }
+
+  .video-thumb .angle-tag {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    right: 12px;
+    background: rgba(255,255,255,0.9);
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--green-dark);
+    text-align: center;
+    line-height: 1.3;
+  }
+
+  .video-card-info {
+    padding: 14px 16px;
+  }
+
+  .video-card-info .tag {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--green-mid);
+    margin-bottom: 4px;
+  }
+
+  .video-card-info p {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--text-mid);
+    line-height: 1.4;
+  }
+
+  .videos-refresh-note {
+    text-align: center;
+    margin-top: 32px;
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--text-light);
+    font-style: italic;
+  }
+
+  /* ── RESOURCES ── */
+  .resources { background: var(--warm-white); }
+
+  .resources-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .resource-card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 36px 32px;
+    background: white;
+    text-decoration: none;
+    display: block;
+    transition: all 0.25s;
+  }
+
+  .resource-card:hover {
+    border-color: var(--green-mid);
+    box-shadow: 0 8px 32px rgba(45,90,61,0.1);
+    transform: translateY(-3px);
+  }
+
+  .resource-card .r-icon {
+    width: 52px; height: 52px;
+    background: var(--green-bg);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin-bottom: 20px;
+  }
+
+  .resource-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+  }
+
+  .resource-card p {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--text-light);
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+
+  .resource-card .r-link {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--green-dark);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .resource-card .r-link::after {
+    content: '→';
+    transition: transform 0.2s;
+  }
+
+  .resource-card:hover .r-link::after {
+    transform: translateX(4px);
+  }
+
+  /* ── COMMUNITY ── */
+  .community {
+    background: linear-gradient(135deg, var(--green-bg) 0%, var(--cream) 100%);
+    padding: 80px;
+    text-align: center;
+  }
+
+  .community-inner {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .community h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 16px;
+  }
+
+  .community p {
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--text-light);
+    line-height: 1.7;
+    margin-bottom: 40px;
+  }
+
+  .community-buttons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+  }
+
+  .btn-community {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: white;
+    border: 1.5px solid var(--border);
+    color: var(--text-dark);
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 14px 28px;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.25s;
+  }
+
+  .btn-community:hover {
+    border-color: var(--green-mid);
+    box-shadow: 0 4px 16px rgba(45,90,61,0.1);
+    transform: translateY(-2px);
+  }
+
+  .btn-community .platform-icon { font-size: 18px; }
+
+  /* ── FAQ ── */
+  .faq { background: var(--warm-white); }
+
+  .faq-list {
+    max-width: 760px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .faq-item {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    background: white;
+    margin-bottom: 8px;
+  }
+
+  .faq-question {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 24px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-dark);
+    text-align: left;
+    transition: background 0.2s;
+    gap: 16px;
+  }
+
+  .faq-question:hover { background: var(--green-bg); }
+
+  .faq-chevron {
+    width: 24px; height: 24px;
+    border: 1.5px solid var(--border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 12px;
+    color: var(--green-mid);
+    transition: transform 0.3s, background 0.2s;
+  }
+
+  .faq-item.open .faq-chevron {
+    transform: rotate(180deg);
+    background: var(--green-dark);
+    border-color: var(--green-dark);
+    color: white;
+  }
+
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease, padding 0.2s;
+  }
+
+  .faq-item.open .faq-answer { max-height: 300px; }
+
+  .faq-answer-inner {
+    padding: 0 28px 24px;
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--text-mid);
+    line-height: 1.7;
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+  }
+
+  /* ── CONTACT ── */
+  .contact { background: var(--cream); }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    max-width: 720px;
+  }
+
+  .contact-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 36px 32px;
+  }
+
+  .contact-card .c-icon {
+    font-size: 28px;
+    margin-bottom: 16px;
+  }
+
+  .contact-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+  }
+
+  .contact-card p {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--text-light);
+    margin-bottom: 16px;
+    line-height: 1.6;
+  }
+
+  .contact-card a {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--green-dark);
+    text-decoration: none;
+    border-bottom: 1px solid var(--green-pale);
+    transition: border-color 0.2s;
+  }
+
+  .contact-card a:hover { border-color: var(--green-dark); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--text-dark);
+    padding: 48px 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .footer-logo-text {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    font-weight: 400;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+  }
+
+  .footer-logo-text span {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: white;
+    text-transform: none;
+  }
+
+  .footer-right {
+    font-size: 12px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.4);
+  }
+
+  /* ── LEAF SVG ── */
+  .leaf-svg { display: inline-block; }
+
+  /* ── DIVIDER ── */
+  .divider {
+    width: 48px;
+    height: 2px;
+    background: var(--green-mid);
+    margin-bottom: 40px;
+  }
+
+  /* responsive tweak */
+  @media (max-width: 900px) {
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    section { padding: 64px 24px; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-visual { display: none; }
+    .hero-content { padding: 60px 24px; }
+    .about-grid { grid-template-columns: 1fr 1fr; }
+    .products-grid { grid-template-columns: 1fr; }
+    .videos-grid { grid-template-columns: repeat(2, 1fr); }
+    .resources-grid { grid-template-columns: 1fr; }
+    .dos-donts { grid-template-columns: 1fr; }
+    .formula-steps { flex-wrap: wrap; }
+    .community { padding: 64px 24px; }
+    .community-buttons { flex-direction: column; align-items: center; }
+    footer { flex-direction: column; gap: 16px; text-align: center; padding: 40px 24px; }
+    .contact-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <svg viewBox="0 0 28 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M14 2C14 2 3 10 3 20C3 27.2 8 33 14 34C20 33 25 27.2 25 20C25 10 14 2 14 2Z" stroke="#5a9a6e" stroke-width="1.5" fill="none"/>
+      <line x1="14" y1="4" x2="14" y2="34" stroke="#5a9a6e" stroke-width="1"/>
+      <line x1="7" y1="14" x2="21" y2="18" stroke="#5a9a6e" stroke-width="0.8"/>
+      <line x1="6" y1="20" x2="22" y2="22" stroke="#5a9a6e" stroke-width="0.8"/>
+      <line x1="8" y1="26" x2="20" y2="27" stroke="#5a9a6e" stroke-width="0.8"/>
+    </svg>
+    <div class="nav-logo-text">THE <span>SPA</span> DR.<sup style="font-size:8px">®</sup></div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#content">Content Guide</a></li>
+    <li><a href="#videos">Winning Videos</a></li>
+    <li><a href="#resources">Resources</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-content">
+    <div class="hero-badge">Affiliate Hub</div>
+    <h1>We don't just sell skincare.<br><em>We help women feel well, live well, and look well at every stage of life.</em></h1>
+    <p class="hero-sub">You're part of that mission. Here's everything you need to show up and convert.</p>
+    <div class="hero-cta">
+      <a href="#products" class="btn-primary">Request My Sample</a>
+      <a href="#content" class="btn-outline">View Content Guide</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-stats">
+      <div class="stat-card">
+        <div class="stat-num">94%</div>
+        <div class="stat-label">less hair shedding in 90 days</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">97%</div>
+        <div class="stat-label">visibly firmer skin in 28 days</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">13K+</div>
+        <div class="stat-label">verified 5-star reviews</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">1,527+</div>
+        <div class="stat-label">banned ingredients excluded</div>
+      </div>
+    </div>
+    <div class="hero-product-img">[ Product Image Placeholder ]</div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-label">About The Brand</div>
+  <h2 class="section-title">Clean. Clinically tested.<br>Built for women who've tried everything.</h2>
+  <div class="divider"></div>
+  <div class="about-grid">
+    <div class="about-card">
+      <div class="icon">🌿</div>
+      <h3>Hormone-Safe & Clean</h3>
+      <p>Free from 1,527+ banned ingredients and endocrine disruptors. EWG Verified. Cruelty-Free. No compromises.</p>
+    </div>
+    <div class="about-card">
+      <div class="icon">🔬</div>
+      <h3>Doctor-Formulated</h3>
+      <p>Every ingredient is chosen for clinical function — not marketing. Science-backed formulas that treat root causes.</p>
+    </div>
+    <div class="about-card">
+      <div class="icon">📊</div>
+      <h3>Proven Results</h3>
+      <p>Clinical studies show measurable improvements in firmness, hydration, and fullness — in as little as 28 days.</p>
+    </div>
+    <div class="about-card">
+      <div class="icon">💚</div>
+      <h3>Women's Wellness</h3>
+      <p>Supporting women through every phase of life — mind, body, and skin. Holistic solutions from the inside out.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <div class="section-label">Our Best Sellers</div>
+  <h2 class="section-title">The products you'll be promoting</h2>
+  <p class="section-sub">Know the mechanism before you film. The more you understand why it works, the more naturally it comes across on camera.</p>
+  <div class="products-grid">
+
+    <!-- HAIR SERUM -->
+    <div class="product-card">
+      <div class="product-card-header">
+        <div class="product-header-text">
+          <h3>The Spa Dr.<br>Hair Serum</h3>
+          <p class="tagline">Acetyl Tetrapeptide-3 · Water-Based · Follicle-Focused</p>
+        </div>
+        <div class="product-img-placeholder">Product<br>Image</div>
+      </div>
+      <div class="product-card-body">
+        <div class="product-mechanism">
+          <div class="label">The Problem</div>
+          <p>Hormonal changes, stress, and product buildup weaken hair follicles — so strands shed before completing their full growth cycle.</p>
+        </div>
+        <div class="product-mechanism">
+          <div class="label">The Solution</div>
+          <p>Water-based formula delivers <strong>Acetyl Tetrapeptide-3</strong> directly to the follicle, reinforcing its anchoring structure. It reaches the root — not just the surface.</p>
+        </div>
+        <div class="product-stats">
+          <div class="product-stat">
+            <div class="num">100%</div>
+            <div class="desc">stronger, more resilient hair</div>
+          </div>
+          <div class="product-stat">
+            <div class="num">94%</div>
+            <div class="desc">less shedding at 90 days</div>
+          </div>
+          <div class="product-stat">
+            <div class="num">97%</div>
+            <div class="desc">improvement in hair fullness</div>
+          </div>
+        </div>
+        <a href="#" class="btn-green">Request My Sample →</a>
+      </div>
+    </div>
+
+    <!-- AGE DEFYING SERUM -->
+    <div class="product-card">
+      <div class="product-card-header">
+        <div class="product-header-text">
+          <h3>Age-Defying Lift<br>& Tight Serum</h3>
+          <p class="tagline">Barrier-First · Bio Retinol · Kakadu Plum</p>
+        </div>
+        <div class="product-img-placeholder">Product<br>Image</div>
+      </div>
+      <div class="product-card-body">
+        <div class="product-mechanism">
+          <div class="label">The Problem</div>
+          <p>Most skincare disrupts the skin barrier over time — leaving skin drier, more reactive, and aging faster, even with a full routine.</p>
+        </div>
+        <div class="product-mechanism">
+          <div class="label">The Solution</div>
+          <p>Instead of pushing skin harder, this serum repairs the barrier first. Powered by <strong>Skinutriceuticals™</strong>, <strong>Bio Retinol</strong>, and <strong>Kakadu Plum</strong> — firmness and renewal, without irritation.</p>
+        </div>
+        <div class="product-stats">
+          <div class="product-stat">
+            <div class="num">97%</div>
+            <div class="desc">visibly firmer in 28 days</div>
+          </div>
+          <div class="product-stat">
+            <div class="num">100%</div>
+            <div class="desc">wrinkle improvement at 56 days</div>
+          </div>
+          <div class="product-stat">
+            <div class="num">13K+</div>
+            <div class="desc">verified reviews</div>
+          </div>
+        </div>
+        <a href="#" class="btn-green">Request My Sample →</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTENT GUIDE -->
+<section class="content-guide" id="content">
+  <div class="section-label">Content Guide</div>
+  <h2 class="section-title">How to create content that converts</h2>
+  <p class="section-sub">Follow this structure on every video. The formula is the same — the angle, the hook, the energy are yours.</p>
+
+  <div class="formula-steps">
+    <div class="formula-step">
+      <div class="step-num">01</div>
+      <div class="step-name">Scroll-Stopping Hook</div>
+    </div>
+    <div class="formula-step">
+      <div class="step-num">02</div>
+      <div class="step-name">Relatable Intro</div>
+    </div>
+    <div class="formula-step">
+      <div class="step-num">03</div>
+      <div class="step-name">Problem Articulation</div>
+    </div>
+    <div class="formula-step">
+      <div class="step-num">04</div>
+      <div class="step-name">Introduce Product + Demo</div>
+    </div>
+    <div class="formula-step">
+      <div class="step-num">05</div>
+      <div class="step-name">Scientific Proof</div>
+    </div>
+    <div class="formula-step">
+      <div class="step-num">06</div>
+      <div class="step-name">Before & After</div>
+    </div>
+    <div class="formula-step">
+      <div class="step-num">07</div>
+      <div class="step-name">Results + CTA</div>
+    </div>
+  </div>
+
+  <div class="dos-donts">
+    <div class="dos-card">
+      <h3>✓ Always</h3>
+      <ul>
+        <li>Hook the viewer in the first 3 seconds — visual, statement, or before/after</li>
+        <li>Mention the product name naturally at least once</li>
+        <li>Film vertically, 9:16 only</li>
+        <li>Use natural or soft artificial light — hair and skin must read clearly</li>
+        <li>Show proof moments: physical, visible, specific</li>
+        <li>Land the mechanism before using clinical stats</li>
+        <li>Keep audio clean — quiet space, no background music</li>
+        <li>Keep videos between 30 and 90 seconds</li>
+      </ul>
+    </div>
+    <div class="donts-card">
+      <h3>✕ Never</h3>
+      <ul>
+        <li>Read from a script — viewers can tell immediately</li>
+        <li>Use heavy filters or beauty modes — they destroy trust</li>
+        <li>Lead with clinical stats — they land after the mechanism</li>
+        <li>Invent claims — every benefit must come from this guide</li>
+        <li>Use false urgency without prior approval</li>
+        <li>Mention the formulating doctor, credentials, or media appearances</li>
+        <li>Claim the product cures, treats, or heals any medical condition</li>
+        <li>Use profanity, political or religious references</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- WINNING VIDEOS -->
+<section class="winning-videos" id="videos">
+  <div class="section-label">Winning Videos</div>
+  <h2 class="section-title">Watch before you film</h2>
+  <p class="section-sub">Don't copy the exact words — match the rhythm, the energy, the naturalism. Study how they open, pace, and deliver the mechanism.</p>
+
+  <div class="videos-grid">
+    <a href="#" class="video-card">
+      <div class="video-thumb">
+        <div class="play-btn">▶</div>
+        <div class="angle-tag">Thinning — Pain Point → Root Cause</div>
+      </div>
+      <div class="video-card-info">
+        <div class="tag">Hair Serum</div>
+        <p>Part line + scalp buildup angle</p>
+      </div>
+    </a>
+    <a href="#" class="video-card">
+      <div class="video-thumb">
+        <div class="play-btn">▶</div>
+        <div class="angle-tag">Shedding — Before / After</div>
+      </div>
+      <div class="video-card-info">
+        <div class="tag">Hair Serum</div>
+        <p>Ponytail + drain moment</p>
+      </div>
+    </a>
+    <a href="#" class="video-card">
+      <div class="video-thumb">
+        <div class="play-btn">▶</div>
+        <div class="angle-tag">I've Tried Everything → The Mechanism</div>
+      </div>
+      <div class="video-card-info">
+        <div class="tag">Hair Serum</div>
+        <p>Rosemary oil vs. peptide serum</p>
+      </div>
+    </a>
+    <a href="#" class="video-card">
+      <div class="video-thumb">
+        <div class="play-btn">▶</div>
+        <div class="angle-tag">Fillers vs. Clean Alternative</div>
+      </div>
+      <div class="video-card-info">
+        <div class="tag">Age-Defying Serum</div>
+        <p>No needles, barrier-first approach</p>
+      </div>
+    </a>
+    <a href="#" class="video-card">
+      <div class="video-thumb">
+        <div class="play-btn">▶</div>
+        <div class="angle-tag">Skin Aging Faster Than Expected</div>
+      </div>
+      <div class="video-card-info">
+        <div class="tag">Age-Defying Serum</div>
+        <p>Broken barrier reframe</p>
+      </div>
+    </a>
+  </div>
+  <p class="videos-refresh-note">🔄 References updated every 15 days — check back regularly</p>
+</section>
+
+<!-- RESOURCES -->
+<section class="resources" id="resources">
+  <div class="section-label">Resources</div>
+  <h2 class="section-title">Everything in one place</h2>
+  <p class="section-sub">All the tools you need to create, post, and grow.</p>
+  <div class="resources-grid">
+    <a href="#" class="resource-card">
+      <div class="r-icon">📋</div>
+      <h3>Creative Brief</h3>
+      <p>The short-form playbook with hooks, angles, and do's & don'ts for each product. Read before filming.</p>
+      <span class="r-link">View Brief</span>
+    </a>
+    <a href="#" class="resource-card">
+      <div class="r-icon">🎁</div>
+      <h3>Request Your Sample</h3>
+      <p>Need a product to film with? Request yours directly through TikTok Shop Affiliate Center.</p>
+      <span class="r-link">Go to TikTok Center</span>
+    </a>
+    <a href="#" class="resource-card">
+      <div class="r-icon">🎬</div>
+      <h3>Winning Video Folder</h3>
+      <p>Access our curated Google Drive folder with the latest high-performing references. Updated biweekly.</p>
+      <span class="r-link">Open Drive Folder</span>
+    </a>
+  </div>
+</section>
+
+<!-- COMMUNITY -->
+<section class="community" id="community">
+  <div class="community-inner">
+    <div class="section-label" style="text-align:center">Join the Community</div>
+    <h2>You don't have to figure this out alone.</h2>
+    <p>Connect with other The Spa Dr. affiliates, get real-time updates, campaign alerts, and support from our team.</p>
+    <div class="community-buttons">
+      <a href="#" class="btn-community">
+        <span class="platform-icon">💬</span>
+        Join our WhatsApp Group
+      </a>
+      <a href="#" class="btn-community">
+        <span class="platform-icon">🎮</span>
+        Join our Discord Server
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="section-label" style="text-align:center">FAQ</div>
+  <h2 class="section-title" style="text-align:center;margin:0 auto 16px">Frequently asked questions</h2>
+  <p class="section-sub" style="margin:0 auto 48px;text-align:center">Can't find what you need? Reach us at the contact section below.</p>
+
+  <div class="faq-list">
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        How do I request my sample?
+        <span class="faq-chevron">▾</span>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">All sample requests go through the TikTok Shop Affiliate Center. Click "Request My Sample" on any product section and you'll be redirected there. Make sure your account is active before requesting.</div>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        How does the commission work?
+        <span class="faq-chevron">▾</span>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">Commissions are tracked through TikTok Shop. Every sale made through your affiliate link earns you a percentage. Rates and specific terms are available inside the TikTok Affiliate Center dashboard.</div>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        Where do I find the product links to include in my posts?
+        <span class="faq-chevron">▾</span>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">All product links are inside the TikTok Shop Affiliate Center. Always use your personalized affiliate link — it's what tracks your sales and commissions. Never use a generic product URL.</div>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        How long does it take to receive payment?
+        <span class="faq-chevron">▾</span>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">Payments are processed through TikTok Shop's standard payment cycle. For specific questions about your earnings or payment schedule, contact our team at the payments email below.</div>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        Can I post the same content on Instagram and TikTok?
+        <span class="faq-chevron">▾</span>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">TikTok and Instagram are separate channels with different audiences and algorithms. We recommend adapting your content for each platform. Reposting the exact same video may affect your TikTok performance due to watermark detection. When in doubt, reach out to our team.</div>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        What happens if my video doesn't follow the guidelines?
+        <span class="faq-chevron">▾</span>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">Videos that don't comply with the content standards outlined in this guide may be flagged or removed by TikTok, or may not be boosted by our team. If you're unsure about a video before posting, send it to us for a quick review. We'd rather help you get it right than have it taken down.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-label">Contact Us</div>
+  <h2 class="section-title">We're here to help</h2>
+  <p class="section-sub">Have a question, issue, or need support? Reach out to the right team directly.</p>
+  <div class="contact-grid">
+    <div class="contact-card">
+      <div class="c-icon">✉️</div>
+      <h3>General Questions</h3>
+      <p>For questions about content, samples, guidelines, or anything related to the affiliate program.</p>
+      <a href="mailto:affiliates@thespadr.com">affiliates@thespadr.com</a>
+    </div>
+    <div class="contact-card">
+      <div class="c-icon">💰</div>
+      <h3>Payments & Commissions</h3>
+      <p>For questions about your earnings, payment status, or commission rates.</p>
+      <a href="mailto:payments@thespadr.com">payments@thespadr.com</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">
+    <svg viewBox="0 0 28 36" fill="none" xmlns="http://www.w3.org/2000/svg" width="24" height="30">
+      <path d="M14 2C14 2 3 10 3 20C3 27.2 8 33 14 34C20 33 25 27.2 25 20C25 10 14 2 14 2Z" stroke="#5a9a6e" stroke-width="1.5" fill="none"/>
+      <line x1="14" y1="4" x2="14" y2="34" stroke="#5a9a6e" stroke-width="1"/>
+    </svg>
+    <div class="footer-logo-text">THE <span>SPA</span> DR.<sup style="font-size:7px">®</sup></div>
+  </div>
+  <div class="footer-right">© 2026 The Spa Dr. · Affiliate Hub</div>
+</footer>
+
+<script>
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  // Fade-in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.product-card, .about-card, .resource-card, .video-card, .faq-item, .contact-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
